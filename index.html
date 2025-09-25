@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Interativo de Neuroimunologia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .option-btn {
+            transition: all 0.2s ease-in-out;
+        }
+        .option-btn:hover:not([disabled]) {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .correct {
+            background-color: #dcfce7 !important; /* green-100 */
+            border-color: #22c55e !important; /* green-500 */
+            color: #166534; /* green-800 */
+        }
+        .incorrect {
+            background-color: #fee2e2 !important; /* red-100 */
+            border-color: #ef4444 !important; /* red-500 */
+            color: #991b1b; /* red-800 */
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <div class="container mx-auto p-4 md:p-8 max-w-4xl">
+        <header class="text-center mb-10">
+            <h1 class="text-4xl md:text-5xl font-bold text-slate-900">Quiz Avançado de Neuroimunologia</h1>
+            <p class="mt-2 text-lg text-slate-600">Teste seus conhecimentos em Miastenia Gravis, Guillain-Barré e Esclerose Múltipla.</p>
+        </header>
+
+        <main id="quiz-container" class="space-y-8">
+            <!-- As questões serão inseridas aqui pelo JavaScript -->
+        </main>
+    </div>
+
+    <script>
+        const quizData = [
+            // Tema 1: Miastenia Gravis
+            {
+                theme: "Tema 1: Miastenia Gravis (MG)",
+                questionNumber: 1,
+                questionText: "Uma mulher de 28 anos, sem comorbidades prévias, procura atendimento com queixa de 'visão dupla e pálpebra caída' que se iniciam tipicamente no final da tarde, após um dia de trabalho em frente ao computador, e melhoram com o repouso noturno. Ela também relata dificuldade para mastigar alimentos mais duros. Ao exame, você observa ptose palpebral direita que se acentua após a manutenção do olhar para cima por 2 minutos. Os reflexos tendinosos profundos estão presentes e simétricos, e a sensibilidade está preservada. Considerando a principal hipótese diagnóstica, qual das seguintes afirmações descreve mais precisamente a fisiopatologia e o manejo inicial?",
+                alternatives: [
+                    { text: "A) A doença é causada por anticorpos contra a bainha de mielina na junção neuromuscular, e o tratamento de primeira linha para alívio sintomático é a prednisona em altas doses.", isCorrect: false },
+                    { text: "B) A condição resulta de uma desmielinização multifocal no sistema nervoso central, sendo a pesquisa de bandas oligoclonais no líquor o passo diagnóstico mais importante.", isCorrect: false },
+                    { text: "C) A patogênese envolve anticorpos contra receptores de acetilcolina na membrana pós-sináptica, e o tratamento sintomático inicial é feito com inibidores da acetilcolinesterase, como a Piridostigmina.", isCorrect: true },
+                    { text: "D) Trata-se de uma síndrome paraneoplásica associada a um timoma em 70% dos casos, sendo a timectomia curativa na maioria dos pacientes e a primeira linha de tratamento.", isCorrect: false }
+                ],
+                feedback: {
+                    A: "<strong>Incorreto.</strong> O alvo na Miastenia Gravis são os receptores de acetilcolina, não a bainha de mielina. A prednisona é um imunossupressor usado no tratamento, mas não é a primeira linha para alívio sintomático imediato, que é feito com inibidores da acetilcolinesterase.",
+                    B: "<strong>Incorreto.</strong> Esta descrição (desmielinização no SNC, bandas oligoclonais) é característica da Esclerose Múltipla, não da Miastenia Gravis.",
+                    C: "<strong>Correto.</strong> A fisiopatologia da MG envolve a produção de autoanticorpos que atacam os receptores de acetilcolina na membrana pós-sináptica. O tratamento inicial para os sintomas visa aumentar a disponibilidade de acetilcolina na fenda sináptica, o que é alcançado com inibidores da acetilcolinesterase como a Piridostigmina.",
+                    D: "<strong>Incorreto.</strong> A associação com timoma ocorre em cerca de 10% dos casos, enquanto a hiperplasia tímica ocorre em 70%. A timectomia é uma opção terapêutica importante, mas não é considerada a primeira linha ou curativa para todos os pacientes."
+                }
+            },
+            {
+                theme: "Tema 1: Miastenia Gravis (MG)",
+                questionNumber: 2,
+                questionText: "Um paciente de 65 anos com diagnóstico de Miastenia Gravis generalizada há 5 anos, em uso irregular de Piridostigmina, é admitido na emergência com dispneia intensa e fala anasalada. Ele relata um quadro infeccioso respiratório nos últimos dias. Ao exame, apresenta uso de musculatura acessória e saturação de oxigênio de 88% em ar ambiente. A espirometria de beira de leito revela uma capacidade vital forçada (CVF) de 12 mL/kg. Qual é a conduta mais apropriada e o diagnóstico para esta complicação aguda?",
+                alternatives: [
+                    { text: "A) Crise miastênica; iniciar imediatamente pulsoterapia com metilprednisolona e aumentar a dose de Piridostigmina para 480 mg/dia, mantendo em observação em leito de enfermaria.", isCorrect: false },
+                    { text: "B) Crise miastênica; encaminhar à UTI para provável ventilação mecânica e iniciar tratamento com Imunoglobulina intravenosa ou plasmaférese.", isCorrect: true },
+                    { text: "C) Crise colinérgica por excesso de Piridostigmina; suspender o medicamento e administrar atropina para reverter os sintomas muscarínicos.", isCorrect: false },
+                    { text: "D) Pneumonia aspirativa sem relação direta com a Miastenia; iniciar antibioticoterapia de amplo espectro e fornecer suporte com oxigênio via cateter nasal.", isCorrect: false }
+                ],
+                feedback: {
+                    A: "<strong>Incorreto.</strong> A pulsoterapia pode causar uma piora inicial dos sintomas e o paciente está em insuficiência respiratória grave (CVF < 15 mL/kg), necessitando de cuidados intensivos, não de um leito de enfermaria.",
+                    B: "<strong>Correto.</strong> O quadro de insuficiência respiratória aguda em um paciente com MG, especialmente após um fator precipitante como infecção, caracteriza uma crise miastênica. A conduta é suporte em UTI, provável ventilação mecânica e imunoterapia aguda (Imunoglobulina ou plasmaférese).",
+                    C: "<strong>Incorreto.</strong> O quadro é de fraqueza respiratória extrema, típico da crise miastênica, não de uma crise colinérgica (que pode cursar com salivação excessiva, fasciculações e cólicas, além de fraqueza).",
+                    D: "<strong>Incorreto.</strong> Embora uma pneumonia possa ser o gatilho, a insuficiência respiratória é causada primariamente pela fraqueza muscular da crise miastênica e exige tratamento específico para a doença de base, além do tratamento da infecção."
+                }
+            },
+            {
+                theme: "Tema 1: Miastenia Gravis (MG)",
+                questionNumber: 3,
+                questionText: "Uma paciente de 35 anos apresenta um quadro de fraqueza generalizada flutuante, ptose e diplopia. A suspeita clínica é de Miastenia Gravis. A pesquisa de anticorpos anti-receptor de acetilcolina (Anti-AChR) resultou negativa. Qual é o próximo passo mais adequado na investigação diagnóstica?",
+                alternatives: [
+                    { text: "A) Realizar uma Tomografia Computadorizada de Tórax, pois a ausência de Anti-AChR confirma a associação com timoma.", isCorrect: false },
+                    { text: "B) Solicitar dosagem de anticorpos anti-tirosina quinase músculo-específica (Anti-MuSK) e considerar a realização de uma eletroneuromiografia com teste de estimulação repetitiva.", isCorrect: true },
+                    { text: "C) Iniciar um teste terapêutico com prednisona em dose alta, pois a melhora clínica confirmará o diagnóstico de MG soronegativa.", isCorrect: false },
+                    { text: "D) Realizar uma Ressonância Magnética de crânio para descartar lesões no tronco encefálico, uma vez que o Anti-AChR negativo torna o diagnóstico de MG improvável.", isCorrect: false }
+                ],
+                feedback: {
+                    A: "<strong>Incorreto.</strong> A TC de tórax é indicada em todos os pacientes com MG, mas a soronegatividade para Anti-AChR não confirma associação com timoma.",
+                    B: "<strong>Correto.</strong> Em pacientes com alta suspeita clínica de MG mas com Anti-AChR negativo, o próximo passo é a pesquisa do Anti-MuSK. A eletroneuromiografia (ENMG) com teste de estimulação repetitiva é um exame neurofisiológico crucial para confirmar a disfunção da junção neuromuscular.",
+                    C: "<strong>Incorreto.</strong> Iniciar prednisona pode causar uma piora inicial transitória dos sintomas e não deve ser usado como um teste diagnóstico primário antes de esgotar outras ferramentas.",
+                    D: "<strong>Incorreto.</strong> O Anti-AChR negativo não exclui o diagnóstico de MG, pois existem as formas soronegativas e as Anti-MuSK positivas. A RM de crânio não é o exame de escolha para investigar a junção neuromuscular."
+                }
+            },
+             {
+                theme: "Tema 1: Miastenia Gravis (MG)",
+                questionNumber: 4,
+                questionText: "No diagnóstico diferencial da Miastenia Gravis com acometimento predominantemente ocular, diversas condições devem ser consideradas. Com base na tabela de diagnósticos diferenciais fornecida, qual das seguintes alternativas apresenta uma condição que afeta primariamente a própria musculatura (miopatia) e pode mimetizar os sintomas oculares da MG?",
+                alternatives: [
+                    { text: "A) Síndrome de Horner.", isCorrect: false },
+                    { text: "B) Oftalmopatia de Graves.", isCorrect: false },
+                    { text: "C) Botulismo.", isCorrect: false },
+                    { text: "D) Oftalmoplegia externa progressiva crônica.", isCorrect: true }
+                ],
+                feedback: {
+                    A: "<strong>Incorreto.</strong> A Síndrome de Horner é uma neuropatia do sistema simpático, não uma miopatia.",
+                    B: "<strong>Incorreto.</strong> A Oftalmopatia de Graves é uma condição autoimune associada à tireoide que causa proptose e restrição do movimento ocular, mas não é classificada como uma miopatia primária no contexto apresentado.",
+                    C: "<strong>Incorreto.</strong> O botulismo é um distúrbio da junção neuromuscular (pré-sináptico), não uma miopatia.",
+                    D: "<strong>Correto.</strong> A oftalmoplegia externa progressiva crônica é uma miopatia mitocondrial que causa ptose e fraqueza dos músculos extraoculares, sendo um importante diagnóstico diferencial de MG ocular."
+                }
+            },
+            {
+                theme: "Tema 1: Miastenia Gravis (MG)",
+                questionNumber: 5,
+                questionText: "Um homem de 72 anos é diagnosticado com Miastenia Gravis ocular. Segundo as observações epidemiológicas contidas no material, o que esse diagnóstico em um paciente idoso deve levantar como um sinal de alerta?",
+                alternatives: [
+                    { text: "A) Maior gravidade da doença devido à imunossenescência, que paradoxalmente exacerba a resposta autoimune.", isCorrect: false },
+                    { text: "B) Um sinal de alerta para uma possível neoplasia subjacente (síndrome paraneoplásica).", isCorrect: true },
+                    { text: "C) Uma maior probabilidade de a doença ser causada por anticorpos Anti-MuSK em vez de Anti-AChR.", isCorrect: false },
+                    { text: "D) Uma evolução invariavelmente rápida para a forma generalizada com insuficiência respiratória.", isCorrect: false }
+                ],
+                feedback: {
+                    A: "<strong>Incorreto.</strong> O texto sugere o oposto: com a idade e a imunossenescência, os sintomas tendem a se tornar mais brandos.",
+                    B: "<strong>Correto.</strong> O texto afirma que o desenvolvimento de autoimunidade em idosos deve ser visto como um sinal de alerta para uma neoplasia subjacente, caracterizando uma síndrome paraneoplásica.",
+                    C: "<strong>Incorreto.</strong> Não há dados no material que sustentem essa afirmação epidemiológica.",
+                    D: "<strong>Incorreto.</strong> A evolução da doença é variável e não invariavelmente rápida para a forma generalizada em idosos."
+                }
+            },
+            // Tema 2: Síndrome de Guillain-Barré (SGB)
+            {
+                theme: "Tema 2: Síndrome de Guillain-Barré (SGB)",
+                questionNumber: 6,
+                questionText: "Um homem de 45 anos desenvolve, ao longo de 5 dias, fraqueza progressiva que começou nas pernas e agora dificulta o movimento dos braços. Ele relata formigamento nas mãos e nos pés. Há três semanas, teve um quadro de gastroenterite. Ao exame físico, nota-se tetraparesia flácida e arreflexia profunda em todos os membros. Qual achado laboratorial ou de exame complementar é mais esperado e característico para confirmar a hipótese de Síndrome de Guillain-Barré?",
+                alternatives: [
+                    { text: "A) Eletroneuromiografia (ENMG) mostrando um padrão de decremento da resposta muscular à estimulação repetitiva.", isCorrect: false },
+                    { text: "B) Análise do líquido cefalorraquidiano (LCR) com pleocitose (aumento de células) acentuada e proteína normal.", isCorrect: false },
+                    { text: "C) Análise do líquido cefalorraquidiano (LCR) mostrando dissociação albuminocitológica, com proteinorraquia elevada e contagem celular normal.", isCorrect: true },
+                    { text: "D) Dosagem de anticorpos Anti-AChR positiva, indicando um mimetismo molecular que afeta a junção neuromuscular.", isCorrect: false }
+                ],
+                feedback: {
+                    A: "<strong>Incorreto.</strong> O decremento da resposta à estimulação repetitiva é o achado clássico da Miastenia Gravis. Na SGB, a ENMG tipicamente mostra um padrão de polirradiculoneuropatia desmielinizante.",
+                    B: "<strong>Incorreto.</strong> O esperado na SGB é o exato oposto: proteína alta com células normais. Uma pleocitose acentuada sugere um processo infeccioso meníngeo.",
+                    C: "<strong>Correto.</strong> Este é o achado clássico no LCR de pacientes com SGB, conhecido como dissociação albuminocitológica. Geralmente se torna positivo após a primeira semana de sintomas.",
+                    D: "<strong>Incorreto.</strong> O anticorpo Anti-AChR é específico da Miastenia Gravis. Na SGB, os anticorpos associados são os anti-gangliosídeos (ex: Anti-GQ1b)."
+                }
+            },
+            {
+                theme: "Tema 2: Síndrome de Guillain-Barré (SGB)",
+                questionNumber: 7,
+                questionText: "De acordo com os critérios diagnósticos do NINDS para SGB, qual dos seguintes quadros clínicos tornaria o diagnóstico DUVIDOSO?",
+                alternatives: [
+                    { text: "A) Paciente com fraqueza simétrica e progressiva por 10 dias, arreflexia e disfunção autonômica com instabilidade pressórica.", isCorrect: false },
+                    { text: "B) Paciente com paralisia facial bilateral, parestesias em extremidades e proteinorraquia elevada no LCR.", isCorrect: false },
+                    { text: "C) Paciente com febre no início dos sintomas, progressão contínua da fraqueza por mais de 4 semanas e acentuada assimetria dos déficits motores.", isCorrect: true },
+                    { text: "D) Paciente com dor radicular importante precedendo a fraqueza, que atingiu seu pico máximo (nadir) em 2 semanas.", isCorrect: false }
+                ],
+                feedback: {
+                    A: "<strong>Incorreto.</strong> Este quadro é perfeitamente compatível com os critérios diagnósticos de SGB.",
+                    B: "<strong>Incorreto.</strong> Este quadro também descreve características de suporte para o diagnóstico de SGB.",
+                    C: "<strong>Correto.</strong> O documento lista como fatores duvidosos: febre no início dos sintomas, progressão por mais de 4 semanas (o que sugere uma polineuropatia crônica) e fraqueza marcadamente assimétrica.",
+                    D: "<strong>Incorreto.</strong> Dor radicular é um sintoma comum e a progressão da doença costuma ocorrer em até 4 semanas, sendo mais comum em 2 semanas."
+                }
+            },
+            {
+                theme: "Tema 2: Síndrome de Guillain-Barré (SGB)",
+                questionNumber: 8,
+                questionText: "A fisiopatologia da Síndrome de Guillain-Barré é baseada em uma resposta imune anômala. Qual mecanismo descreve corretamente a etiopatogenia da doença?",
+                alternatives: [
+                    { text: "A) Uma resposta autoimune primariamente celular, com linfócitos T atacando e destruindo oligodendrócitos no sistema nervoso periférico.", isCorrect: false },
+                    { text: "B) Um mimetismo molecular pós-infeccioso que leva à formação de anticorpos (resposta humoral) contra estruturas da bainha de mielina ou do axônio dos nervos periféricos.", isCorrect: true },
+                    { text: "C) A produção de autoanticorpos contra canais de cálcio voltagem-dependentes na membrana pré-sináptica, impedindo a liberação de acetilcolina.", isCorrect: false },
+                    { text: "D) Uma infiltração inflamatória crônica e multifocal de linfócitos T e macrófagos no sistema nervoso central, com tropismo pela mielina.", isCorrect: false }
+                ],
+                feedback: {
+                    A: "<strong>Incorreto.</strong> A resposta é predominantemente humoral (mediada por anticorpos). Além disso, oligodendrócitos estão no SNC; as células de Schwann produzem mielina no SNP.",
+                    B: "<strong>Correto.</strong> A teoria mais aceita é a do mimetismo molecular, onde anticorpos gerados contra um agente infeccioso (ex: Campylobacter jejuni) reagem de forma cruzada com componentes dos nervos periféricos.",
+                    C: "<strong>Incorreto.</strong> Este mecanismo descreve a Síndrome Miastênica de Lambert-Eaton.",
+                    D: "<strong>Incorreto.</strong> Esta descrição é a da Esclerose Múltipla, que afeta o sistema nervoso central."
+                }
+            },
+            {
+                theme: "Tema 2: Síndrome de Guillain-Barré (SGB)",
+                questionNumber: 9,
+                questionText: "Um paciente diagnosticado com SGB está internado há uma semana. A fraqueza progrediu rapidamente e ele não consegue mais deambular de forma independente, além de apresentar disfagia e episódios de taquicardia seguidos por bradicardia. Qual é a conduta terapêutica indicada neste momento?",
+                alternatives: [
+                    { text: "A) Iniciar pulsoterapia com metilprednisolona por 5 dias para modular a resposta inflamatória aguda.", isCorrect: false },
+                    { text: "B) Realizar timectomia de urgência, uma vez que a disfunção autonômica sugere associação com timoma.", isCorrect: false },
+                    { text: "C) Administrar Imunoglobulina intravenosa na dose de 0,4g/kg/dia por 5 dias, pois o paciente preenche critérios de gravidade para imunossupressão.", isCorrect: true },
+                    { text: "D) Manter apenas tratamento de suporte e fisioterapia, pois a imunossupressão só é indicada se houver necessidade de ventilação mecânica.", isCorrect: false }
+                ],
+                feedback: {
+                    A: "<strong>Incorreto.</strong> Estudos clínicos demonstraram que os corticosteroides não são eficazes no tratamento da SGB.",
+                    B: "<strong>Incorreto.</strong> A timectomia é um tratamento para a Miastenia Gravis, não para a SGB.",
+                    C: "<strong>Correto.</strong> A incapacidade de deambular de forma independente é um dos principais critérios para iniciar o tratamento. Disfagia e disautonomia (instabilidade cardiovascular) também são marcadores de gravidade que indicam a necessidade de imunoterapia (Imunoglobulina IV ou plasmaférese).",
+                    D: "<strong>Incorreto.</strong> O tratamento deve ser iniciado assim que o paciente perde a capacidade de deambular, não se deve esperar a falência respiratória."
+                }
+            },
+            {
+                theme: "Tema 2: Síndrome de Guillain-Barré (SGB)",
+                questionNumber: 10,
+                questionText: "Analisando o gráfico de evolução da SGB (página 5), qual é a relação temporal correta entre o evento infeccioso, a produção de anticorpos e a progressão clínica da doença?",
+                alternatives: [
+                    { text: "A) Os anticorpos contra gangliosídeos atingem seu pico durante a fase de platô, meses após a infecção, e se mantêm elevados durante a fase de recuperação.", isCorrect: false },
+                    { text: "B) A infecção desencadeante ocorre simultaneamente ao início da fraqueza muscular, e a produção de anticorpos só se inicia na fase de recuperação.", isCorrect: false },
+                    { text: "C) A progressão dos sintomas clínicos ocorre semanas após o pico de anticorpos, que por sua vez é tardio em relação à infecção.", isCorrect: false },
+                    { text: "D) Após uma infecção gatilho, há uma rápida produção de anticorpos que atinge um pico em poucas semanas, coincidindo com a fase de progressão dos sintomas neurológicos.", isCorrect: true }
+                ],
+                feedback: {
+                    A: "<strong>Incorreto.</strong> O gráfico mostra que o pico de anticorpos é precoce (nas primeiras semanas) e diminui durante a fase de platô e recuperação.",
+                    B: "<strong>Incorreto.</strong> A infecção precede o início dos sintomas neurológicos, e a produção de anticorpos é o elo entre os dois eventos.",
+                    C: "<strong>Incorreto.</strong> A progressão dos sintomas ocorre ao mesmo tempo que o aumento e o pico dos anticorpos, indicando uma relação causal direta.",
+                    D: "<strong>Correto.</strong> O gráfico ilustra perfeitamente essa sequência: uma infecção gatilho (curva vermelha), seguida por uma resposta de anticorpos (curva azul) que atinge seu pico enquanto a gravidade clínica da doença está progredindo (início da curva amarela)."
+                }
+            },
+            // Tema 3: Esclerose Múltipla (EM)
+            {
+                theme: "Tema 3: Esclerose Múltipla (EM)",
+                questionNumber: 11,
+                questionText: "Uma mulher de 32 anos relata um episódio de embaçamento visual e dor à movimentação do olho direito que durou três semanas e melhorou espontaneamente. Seis meses depois, ela desenvolve um quadro de dormência e formigamento na perna esquerda, associado à fraqueza para andar. Ao fletir o pescoço, sente uma sensação de choque percorrendo a coluna. Qual é a principal característica clínica da Esclerose Múltipla que este caso exemplifica e qual o nome do sinal do 'choque'?",
+                alternatives: [
+                    { text: "A) Dissociação no tempo e no espaço; Sinal de Babinski.", isCorrect: false },
+                    { text: "B) Progressão primária e constante; Sinal de Simpson.", isCorrect: false },
+                    { text: "C) Disseminação no tempo e no espaço; Sinal de Lhermitte.", isCorrect: true },
+                    { text: "D) Flutuação e fadigabilidade; Fáscies miastênica.", isCorrect: false }
+                ],
+                feedback: {
+                    A: "<strong>Incorreto.</strong> O sinal de Babinski é a resposta extensora do hálux e indica lesão do trato piramidal, mas não é o sinal do 'choque'.",
+                    B: "<strong>Incorreto.</strong> O quadro descrito é de surtos e remissões, não de progressão primária. O sinal de Simpson é da Miastenia Gravis.",
+                    C: "<strong>Correto.</strong> O caso descreve dois episódios neurológicos distintos (nervo óptico e medula espinhal) ocorrendo em momentos diferentes, o que caracteriza a 'disseminação no tempo e no espaço', a marca da EM. A sensação de choque ao fletir o pescoço é o clássico Sinal de Lhermitte, indicativo de lesão na coluna cervical.",
+                    D: "<strong>Incorreto.</strong> Flutuação e fadigabilidade são características da Miastenia Gravis."
+                }
+            },
+            {
+                theme: "Tema 3: Esclerose Múltipla (EM)",
+                questionNumber: 12,
+                questionText: "A fisiopatologia da Esclerose Múltipla envolve uma complexa interação do sistema imune que resulta em dano no SNC. Com base no diagrama da página 8, qual evento é central para a lesão neural na EM?",
+                alternatives: [
+                    { text: "A) A diferenciação de linfócitos T CD4+ em um perfil predominantemente Th2, que produz citocinas anti-inflamatórias como IL-4 e IL-13, protegendo a mielina.", isCorrect: false },
+                    { text: "B) A produção de anticorpos Anti-MuSK que realizam um ataque direto aos oligodendrócitos, levando à sua apoptose.", isCorrect: false },
+                    { text: "C) O predomínio de respostas Th1 (produtoras de TNF-α e Interferon-γ) e Th17 (produtoras de IL-17), que promovem a inflamação, a infiltração de células imunes no SNC e a apoptose de oligodendrócitos.", isCorrect: true },
+                    { text: "D) Um mimetismo molecular que leva à produção de anticorpos anti-gangliosídeos, causando desmielinização exclusiva na medula óssea.", isCorrect: false }
+                ],
+                feedback: {
+                    A: "<strong>Incorreto.</strong> A resposta Th2 é considerada anti-inflamatória e protetora, enquanto a patogênese da EM é impulsionada por respostas pró-inflamatórias.",
+                    B: "<strong>Incorreto.</strong> O anticorpo Anti-MuSK é associado à Miastenia Gravis.",
+                    C: "<strong>Correto.</strong> O diagrama ilustra que a ativação de perfis de linfócitos T pró-inflamatórios (Th1 e Th17) é um evento central, levando à produção de citocinas que mediam a infiltração de células imunes no SNC e causam a destruição dos oligodendrócitos, resultando em desmielinização.",
+                    D: "<strong>Incorreto.</strong> Anticorpos anti-gangliosídeos são característicos da SGB, que é uma doença do SNP. A EM afeta o SNC (cérebro e medula espinhal)."
+                }
+            },
+            {
+                theme: "Tema 3: Esclerose Múltipla (EM)",
+                questionNumber: 13,
+                questionText: "Um paciente de 40 anos tem diagnóstico de Esclerose Múltipla há 12 anos. Inicialmente, seu quadro era caracterizado por surtos neurológicos com recuperação parcial entre eles. Nos últimos 2 anos, ele nota uma piora lenta e contínua da força nas pernas e do equilíbrio, independente da ocorrência de novos surtos. Como essa forma da doença é classificada?",
+                alternatives: [
+                    { text: "A) Esclerose Múltipla Remitente-Recorrente (EMRR).", isCorrect: false },
+                    { text: "B) Esclerose Múltipla Primária Progressiva (EMPP).", isCorrect: false },
+                    { text: "C) Síndrome Clínica Isolada (CIS).", isCorrect: false },
+                    { text: "D) Esclerose Múltipla Secundária Progressiva (EMSP).", isCorrect: true }
+                ],
+                feedback: {
+                    A: "<strong>Incorreto.</strong> O paciente não está mais na fase remitente-recorrente, pois agora apresenta uma progressão contínua da incapacidade.",
+                    B: "<strong>Incorreto.</strong> A forma primária progressiva se caracteriza pela progressão desde o início da doença, sem uma fase prévia de surtos e remissões.",
+                    C: "<strong>Incorreto.</strong> A Síndrome Clínica Isolada (CIS) refere-se ao primeiro episódio clínico, não a uma forma evolutiva após anos de doença.",
+                    D: "<strong>Correto.</strong> A descrição de uma fase inicial de surtos e remissões (EMRR) que evolui para uma fase de piora neurológica gradual e contínua é a definição da Esclerose Múltipla Secundária Progressiva (EMSP)."
+                }
+            },
+            {
+                theme: "Tema 3: Esclerose Múltipla (EM)",
+                questionNumber: 14,
+                questionText: "No tratamento de um surto (relapso) agudo e moderado a severo de Esclerose Múltipla, qual é a terapia de primeira linha recomendada para acelerar a recuperação do paciente?",
+                alternatives: [
+                    { text: "A) Imunoglobulina intravenosa em altas doses.", isCorrect: false },
+                    { text: "B) Pulsoterapia com metilprednisolona intravenosa.", isCorrect: true },
+                    { text: "C) Plasmaférese para remover os autoanticorpos circulantes.", isCorrect: false },
+                    { text: "D) Início de Ocrelizumabe, um anticorpo monoclonal para as formas progressivas.", isCorrect: false }
+                ],
+                feedback: {
+                    A: "<strong>Incorreto.</strong> A Imunoglobulina IV é uma terapia de segunda linha, reservada para casos que não respondem aos corticoides ou têm contraindicações.",
+                    B: "<strong>Correto.</strong> A pulsoterapia com altas doses de corticosteroide intravenoso (metilprednisolona) é o tratamento padrão para os surtos de EM. Ela age reduzindo a inflamação e a duração do surto, acelerando a recuperação.",
+                    C: "<strong>Incorreto.</strong> A plasmaférese também é uma terapia de segunda linha para surtos graves que não respondem à pulsoterapia.",
+                    D: "<strong>Incorreto.</strong> O Ocrelizumabe é uma terapia modificadora da doença, usada a longo prazo para prevenir surtos e progressão, não para tratar um surto agudo."
+                }
+            },
+            {
+                theme: "Tema 3: Esclerose Múltipla (EM)",
+                questionNumber: 15,
+                questionText: "A Esclerose Múltipla Primária Progressiva (EMPP) é uma forma distinta da doença. Qual das seguintes características descreve melhor a EMPP?",
+                alternatives: [
+                    { text: "A) Corresponde a 85-95% dos casos no momento do diagnóstico e evolui com surtos e remissões completas.", isCorrect: false },
+                    { text: "B) Caracteriza-se por uma deterioração neurológica progressiva desde o início, sem histórico de remissões, correspondendo a 10-15% dos casos.", isCorrect: true },
+                    { text: "C) Inicia-se como a forma remitente-recorrente e, após 20-40 anos, entra em uma fase de progressão contínua.", isCorrect: false },
+                    { text: "D) É definida como o primeiro episódio neurológico com duração de pelo menos 24 horas, com alto risco de conversão para EM.", isCorrect: false }
+                ],
+                feedback: {
+                    A: "<strong>Incorreto.</strong> Esta é a descrição da Esclerose Múltipla Remitente-Recorrente (EMRR).",
+                    B: "<strong>Correto.</strong> A EMPP é definida pela piora neurológica constante desde o início dos sintomas, sem surtos ou remissões bem definidos. Afeta uma minoria dos pacientes (10-15%).",
+                    C: "<strong>Incorreto.</strong> Esta é a descrição da Esclerose Múltipla Secundária Progressiva (EMSP).",
+                    D: "<strong>Incorreto.</strong> Esta é a definição da Síndrome Clínica Isolada (CIS)."
+                }
+            },
+            // Tema 4: Diagnóstico Diferencial e Localização Neurológica
+            {
+                theme: "Tema 4: Diagnóstico Diferencial e Localização Neurológica",
+                questionNumber: 16,
+                questionText: "Um paciente apresenta fraqueza no hemicorpo direito, tônus muscular aumentado ('em canivete'), reflexos tendinosos exaltados e sinal de Babinski presente à direita. Com base nestes achados, onde a lesão está localizada e qual das três doenças em estudo é a mais compatível com esta síndrome?",
+                alternatives: [
+                    { text: "A) Junção neuromuscular; Miastenia Gravis.", isCorrect: false },
+                    { text: "B) Sistema Nervoso Periférico (neurônio motor inferior); Síndrome de Guillain-Barré.", isCorrect: false },
+                    { text: "C) Sistema Nervoso Central (neurônio motor superior); Esclerose Múltipla.", isCorrect: true },
+                    { text: "D) Músculo (miopatia); Miastenia Gravis, na sua forma generalizada.", isCorrect: false }
+                ],
+                feedback: {
+                    A: "<strong>Incorreto.</strong> Lesões na junção neuromuscular (MG) cursam com fraqueza flutuante, sem alteração de tônus ou reflexos.",
+                    B: "<strong>Incorreto.</strong> Lesões no neurônio motor inferior (SGB) causam fraqueza flácida, hipotonia e hipo/arreflexia.",
+                    C: "<strong>Correto.</strong> O conjunto de achados (fraqueza com espasticidade, hiperreflexia e Babinski) define a Síndrome do Neurônio Motor Superior. Isso indica uma lesão no Sistema Nervoso Central, como as placas desmielinizantes da Esclerose Múltipla.",
+                    D: "<strong>Incorreto.</strong> Miopatias causam fraqueza, mas geralmente com tônus e reflexos normais ou diminuídos, sem sinais de liberação piramidal."
+                }
+            },
+            {
+                theme: "Tema 4: Diagnóstico Diferencial e Localização Neurológica",
+                questionNumber: 17,
+                questionText: "Ao comparar clinicamente a Miastenia Gravis (MG), a Síndrome de Guillain-Barré (SGB) e a Esclerose Múltipla (EM), qual das seguintes associações entre a doença e seu achado clínico 'cardinal' está correta?",
+                alternatives: [
+                    { text: "A) MG: Arreflexia profunda e progressão ascendente.", isCorrect: false },
+                    { text: "B) SGB: Fadigabilidade que piora com o uso e melhora com o repouso.", isCorrect: false },
+                    { text: "C) EM: Fraqueza flácida, simétrica e com disautonomia grave.", isCorrect: false },
+                    { text: "D) SGB: Paralisia flácida aguda/subaguda, ascendente e com arreflexia/hiporreflexia.", isCorrect: true }
+                ],
+                feedback: {
+                    A: "<strong>Incorreto.</strong> Arreflexia e progressão ascendente são marcas da SGB. O sinal cardinal da MG é a fadigabilidade.",
+                    B: "<strong>Incorreto.</strong> Fadigabilidade é o sinal cardinal da MG.",
+                    C: "<strong>Incorreto.</strong> Os sinais descritos são mais compatíveis com SGB. O sinal cardinal da EM é a disseminação das lesões no tempo e no espaço.",
+                    D: "<strong>Correto.</strong> Esta é a apresentação clássica da SGB, permitindo a diferenciação das outras síndromes."
+                }
+            },
+            {
+                theme: "Tema 4: Diagnóstico Diferencial e Localização Neurológica",
+                questionNumber: 18,
+                questionText: "Um neurologista está avaliando três pacientes distintos. Paciente 1: Fraqueza proximal e simétrica, com dificuldade para levantar-se de uma cadeira, reflexos preservados e CPK elevada. Paciente 2: Fraqueza flácida no território do nervo fibular, com hipotonia, arreflexia local e atrofia muscular proeminente. Paciente 3: Fraqueza generalizada que piora ao longo do dia, sem alterações de sensibilidade ou reflexos. Como seriam classificadas as síndromes neurológicas de cada paciente, respectivamente?",
+                alternatives: [
+                    { text: "A) 1-Neurônio Motor Superior; 2-Junção Neuromuscular; 3-Miopatia.", isCorrect: false },
+                    { text: "B) 1-Miopatia; 2-Neurônio Motor Inferior; 3-Junção Neuromuscular.", isCorrect: true },
+                    { text: "C) 1-Neurônio Motor Inferior; 2-Miopatia; 3-Neurônio Motor Superior.", isCorrect: false },
+                    { text: "D) 1-Junção Neuromuscular; 2-Neurônio Motor Superior; 3-Neurônio Motor Inferior.", isCorrect: false }
+                ],
+                feedback: {
+                    A: "<strong>Incorreto.</strong> A ordem das síndromes está trocada.",
+                    B: "<strong>Correto.</strong> Paciente 1 tem o padrão clássico de uma miopatia (fraqueza proximal, reflexos preservados, CPK alta). Paciente 2 tem o padrão de uma lesão de neurônio motor inferior (fraqueza localizada, flacidez, arreflexia, atrofia). Paciente 3 tem o padrão de uma desordem da junção neuromuscular (fadigabilidade).",
+                    C: "<strong>Incorreto.</strong> A ordem das síndromes está trocada.",
+                    D: "<strong>Incorreto.</strong> A ordem das síndromes está trocada."
+                }
+            },
+            {
+                theme: "Tema 4: Diagnóstico Diferencial e Localização Neurológica",
+                questionNumber: 19,
+                questionText: "Qual é a principal diferença na investigação por exames de imagem entre a Esclerose Múltipla e a Miastenia Gravis?",
+                alternatives: [
+                    { text: "A) Na EM, a Ressonância Magnética de Crânio e Coluna é fundamental para visualizar placas de desmielinização, enquanto na MG, a Tomografia de Tórax é importante para investigar timoma.", isCorrect: true },
+                    { text: "B) Na MG, a Ressonância Magnética de crânio é o exame padrão para visualizar a junção neuromuscular, enquanto na EM a Tomografia de Tórax busca por lesões paraneoplásicas.", isCorrect: false },
+                    { text: "C) Em ambas as doenças, a Eletroneuromiografia é o exame de imagem de escolha para confirmar o diagnóstico.", isCorrect: false },
+                    { text: "D) Na EM, a TC de crânio é utilizada para descartar AVC, enquanto na MG, a RM de coluna é solicitada para avaliar compressão radicular.", isCorrect: false }
+                ],
+                feedback: {
+                    A: "<strong>Correto.</strong> Esta afirmação resume a abordagem de imagem para cada doença: a RM é central para o diagnóstico de EM ao mostrar as lesões no SNC, enquanto a TC de tórax é crucial na MG para avaliar o timo.",
+                    B: "<strong>Incorreto.</strong> A RM não visualiza a junção neuromuscular em nível diagnóstico para MG. A TC de tórax na EM não é um exame de rotina.",
+                    C: "<strong>Incorreto.</strong> A ENMG é um exame de função (neurofisiológico), não um exame de imagem.",
+                    D: "<strong>Incorreto.</strong> A TC de crânio é inferior à RM para diagnóstico de EM. A RM de coluna não faz parte da investigação rotineira da MG."
+                }
+            },
+            {
+                theme: "Tema 4: Diagnóstico Diferencial e Localização Neurológica",
+                questionNumber: 20,
+                questionText: "Considerando as três patologias, qual delas afeta primariamente o Sistema Nervoso Periférico, qual afeta a junção neuromuscular e qual afeta o Sistema Nervoso Central, respectivamente?",
+                alternatives: [
+                    { text: "A) Esclerose Múltipla; Miastenia Gravis; Síndrome de Guillain-Barré.", isCorrect: false },
+                    { text: "B) Síndrome de Guillain-Barré; Miastenia Gravis; Esclerose Múltipla.", isCorrect: true },
+                    { text: "C) Miastenia Gravis; Esclerose Múltipla; Síndrome de Guillain-Barré.", isCorrect: false },
+                    { text: "D) Síndrome de Guillain-Barré; Esclerose Múltipla; Miastenia Gravis.", isCorrect: false }
+                ],
+                feedback: {
+                    A: "<strong>Incorreto.</strong> A ordem está incorreta. A EM afeta o SNC.",
+                    B: "<strong>Correto.</strong> Esta é a correlação fundamental: SGB afeta o SNP, MG afeta a junção neuromuscular e a EM afeta o SNC.",
+                    C: "<strong>Incorreto.</strong> A ordem está incorreta.",
+                    D: "<strong>Incorreto.</strong> A ordem está incorreta."
+                }
+            },
+        ];
+
+        const quizContainer = document.getElementById('quiz-container');
+
+        function renderQuiz() {
+            quizData.forEach((questionData, questionIndex) => {
+                const questionElement = document.createElement('div');
+                questionElement.className = 'bg-white p-6 rounded-xl shadow-md border border-slate-200';
+                
+                let alternativesHTML = '';
+                questionData.alternatives.forEach((alt, altIndex) => {
+                    alternativesHTML += `
+                        <button 
+                            class="option-btn w-full text-left p-4 my-2 border-2 border-slate-300 rounded-lg bg-slate-100 hover:bg-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50"
+                            onclick="selectAnswer(${questionIndex}, ${altIndex})">
+                            ${alt.text}
+                        </button>
+                    `;
+                });
+
+                questionElement.innerHTML = `
+                    <div class="mb-4">
+                        <p class="text-sm font-semibold text-blue-600">${questionData.theme}</p>
+                        <h2 class="text-xl font-semibold text-slate-800 mt-1">Questão ${questionData.questionNumber}: ${questionData.questionText}</h2>
+                    </div>
+                    <div id="options-${questionIndex}" class="space-y-2">
+                        ${alternativesHTML}
+                    </div>
+                    <div id="feedback-${questionIndex}" class="mt-6 hidden">
+                        <h3 class="text-lg font-bold mb-3 text-slate-900 border-b pb-2">Análise das Alternativas</h3>
+                        <div class="space-y-3 text-slate-700">
+                             <p class="p-3 rounded-md bg-red-50 border border-red-200">${questionData.feedback.A}</p>
+                             <p class="p-3 rounded-md bg-red-50 border border-red-200">${questionData.feedback.B}</p>
+                             <p class="p-3 rounded-md bg-red-50 border border-red-200">${questionData.feedback.C}</p>
+                             <p class="p-3 rounded-md bg-red-50 border border-red-200">${questionData.feedback.D}</p>
+                        </div>
+                    </div>
+                `;
+                quizContainer.appendChild(questionElement);
+            });
+        }
+
+        function selectAnswer(questionIndex, selectedAltIndex) {
+            const questionData = quizData[questionIndex];
+            const optionsContainer = document.getElementById(`options-${questionIndex}`);
+            const optionButtons = optionsContainer.getElementsByTagName('button');
+            const feedbackContainer = document.getElementById(`feedback-${questionIndex}`);
+
+            // Desabilitar todos os botões para esta questão
+            for (let btn of optionButtons) {
+                btn.disabled = true;
+            }
+
+            // Marcar a resposta selecionada e a correta
+            questionData.alternatives.forEach((alt, altIndex) => {
+                if (alt.isCorrect) {
+                    optionButtons[altIndex].classList.add('correct');
+                }
+                if (altIndex === selectedAltIndex && !alt.isCorrect) {
+                    optionButtons[altIndex].classList.add('incorrect');
+                }
+            });
+            
+            // Atualiza o feedback para mostrar a formatação correta
+            const feedbackPs = feedbackContainer.querySelectorAll('p');
+            const feedbackValues = Object.values(questionData.feedback);
+            feedbackPs.forEach((p, i) => {
+                p.innerHTML = feedbackValues[i];
+                if(feedbackValues[i].includes('<strong>Correto.')){
+                   p.classList.remove('bg-red-50', 'border-red-200');
+                   p.classList.add('bg-green-50', 'border-green-200');
+                }
+            });
+
+
+            // Mostrar o feedback
+            feedbackContainer.classList.remove('hidden');
+        }
+
+        renderQuiz();
+
+    </script>
+
+</body>
+</html>
